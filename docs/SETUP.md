@@ -33,11 +33,11 @@ bash scripts/cloudshell/01_network.sh
 노트북 WSL에서 실행하면 CloudShell에 넣을 한 줄이 나옵니다. 그 줄을 CloudShell에 붙여 넣습니다.
 
 ```bash
-cd ~/codyssey && git clone https://github.com/ilililililil4319/AI-SW3-2.git
+mkdir -p ~/codyssey/본과정 && cd ~/codyssey/본과정 && git clone https://github.com/ilililililil4319/AI-SW3-2.git
 ```
 
 ```bash
-cd ~/codyssey/AI-SW3-2 && bash scripts/local/01_prepare.sh
+cd ~/codyssey/본과정/AI-SW3-2 && bash scripts/local/01_prepare.sh
 ```
 
 여기부터 비용이 나갑니다. (한 시간에 약 0.02달러)
@@ -61,7 +61,7 @@ cd AI-SW3-2 && bash scripts/server/01_nginx.sh
 VSCode에서 새 터미널을 하나 더 엽니다.
 
 ```bash
-cd ~/codyssey/AI-SW3-2 && bash scripts/local/02_outside.sh <공인IP>
+cd ~/codyssey/본과정/AI-SW3-2 && bash scripts/local/02_outside.sh <공인IP>
 ```
 
 📸 브라우저 주소창에 `http://<공인IP>/health`를 넣고 주소창까지 찍습니다: `health-nginx.png`
