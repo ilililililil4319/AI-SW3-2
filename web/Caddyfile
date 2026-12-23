@@ -1,0 +1,14 @@
+# DOMAIN이 있으면 그 이름으로 HTTPS를 켠다. 없으면 밖으로 열지 않은 8081번에 둔다.
+(site) {
+	respond /health "OK" 200
+	root * /srv
+	file_server
+}
+
+{$DOMAIN::8081} {
+	import site
+}
+
+:80 {
+	import site
+}
