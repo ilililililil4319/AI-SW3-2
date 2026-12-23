@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# [CloudShell] 요구사항 1: VPC → 서브넷 → 인터넷 게이트웨이 → 라우팅 표
+source "$(dirname "$0")/../lib.sh"
+[ ! -f "$STATE" ] || stop "이미 만든 기록이 있습니다. 처음부터 다시 하려면 90_cleanup.sh로 지운 뒤 실행하세요."
+start_log 01_network "네트워크 만들기"
+R="--region $REGION"
+aws ec2 describe-vpcs $R > /dev/null || stop "권한을 확인하세요."
+section "1. VPC: 나만의 네트워크 땅"
+make VPC "aws ec2 create-vpc $R --cidr-block 10.0.0.0/16 --tag-specifications $(tags vpc vpc) --query Vpc.VpcId --output text"
+run "aws ec2 wait vpc-available $R --vpc-ids $VPC" || stop "VPC가 준비되지 않았습니다."
+section "2. 퍼블릭 서브넷: 땅을 나눈 한 구역"
+make SUBNET "aws ec2 create-subnet $R --vpc-id $VPC --cidr-block 10.0.1.0/24 --availability-zone ${REGION}a --tag-specifications $(tags subnet public-subnet) --query Subnet.SubnetId --output text"
+run "aws ec2 modify-subnet-attribute $R --subnet-id $SUBNET --map-public-ip-on-launch" || stop "공인 IP 자동 할당 설정 실패"
+section "3. 인터넷 게이트웨이: 땅의 정문"
+make IGW "aws ec2 create-internet-gateway $R --tag-specifications $(tags internet-gateway igw) --query InternetGateway.InternetGatewayId --output text"
+run "aws ec2 attach-internet-gateway $R --internet-gateway-id $IGW --vpc-id $VPC" || stop "연결 실패"
+section "4. 라우팅 표: 바깥(0.0.0.0/0)으로 가려면 정문으로"
+make RTB "aws ec2 create-route-table $R --vpc-id $VPC --tag-specifications $(tags route-table public-rt) --query RouteTable.RouteTableId --output text"
+run "aws ec2 create-route $R --route-table-id $RTB --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW" || stop "경로 추가 실패"
+make ASSOC "aws ec2 associate-route-table $R --route-table-id $RTB --subnet-id $SUBNET --query AssociationId --output text"
+section "확인"
+run "aws ec2 describe-route-tables $R --route-table-ids $RTB --query 'RouteTables[].Routes[].{Destination:DestinationCidrBlock,Target:GatewayId,State:State}' --output table"
+finish
