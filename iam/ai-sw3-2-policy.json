@@ -59,7 +59,8 @@
         "cloudshell:StartEnvironment",
         "cloudshell:StopEnvironment",
         "cloudshell:DeleteEnvironment",
-        "cloudshell:PutCredentials"
+        "cloudshell:PutCredentials",
+        "cloudshell:GetFileDownloadUrls"
       ],
       "Resource": "*"
     }
