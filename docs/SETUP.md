@@ -2,10 +2,16 @@
 
 AI-SW3-1의 자원을 모두 지운 뒤 시작합니다. 3~8단계는 같은 와이파이에서 이어서 합니다.
 
+## 0. 요금 플랜과 크레딧 확인 (루트로 로그인)
+
+콘솔 홈의 비용 및 사용량(Cost and usage) 상자에서 플랜, 남은 크레딧, 남은 날을 봅니다. 상자가 없으면 https://settings.aws.com 의 Billing에서 봅니다.
+
+📸 `plan.png`: 계정 번호와 이메일은 가립니다.
+
 ## 1. 권한 바꾸기 (루트로 로그인)
 
 1. IAM → 정책 → 정책 생성 → JSON에 [ai-sw3-2-policy.json](../iam/ai-sw3-2-policy.json) 내용을 붙여 넣고 이름을 `ai-sw3-2-policy`로 저장합니다.
-2. IAM → 사용자 → `sw3-user`에서 AI-SW3-1 때 붙인 정책 3개를 모두 떼고 `ai-sw3-2-policy`만 붙입니다.
+2. IAM → 사용자 → `sw3-user`에서 AI-SW3-1 때 붙인 정책 4개를 모두 떼고 `ai-sw3-2-policy`만 붙입니다.
 3. 루트에서 로그아웃하고 `sw3-user`로 로그인합니다. 리전은 서울입니다.
 
 ## 2. 권한 확인 (CloudShell)
@@ -21,6 +27,8 @@ cd AI-SW3-2
 ```bash
 bash scripts/cloudshell/00_iam_check.sh
 ```
+
+결과 파일은 CloudShell 오른쪽 위 Actions → Download file에서 `/home/cloudshell-user/sw3-2-logs/00_iam_check.md`를 적어 받습니다. 다음 단계의 로그도 같은 방법으로 받습니다.
 
 ## 3. 네트워크 만들기 (CloudShell)
 
