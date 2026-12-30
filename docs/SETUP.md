@@ -4,9 +4,15 @@ AI-SW3-1의 자원을 모두 지운 뒤 시작합니다. 3~8단계는 같은 와
 
 ## 0. 요금 플랜과 크레딧 확인 (루트로 로그인)
 
-콘솔 홈의 비용 및 사용량(Cost and usage) 상자에서 플랜, 남은 크레딧, 남은 날을 봅니다. 상자가 없으면 https://settings.aws.com 의 Billing에서 봅니다.
+콘솔 왼쪽 아래의 CloudShell을 열고 실행합니다. 조회만 하는 명령입니다.
 
-📸 `plan.png`: 계정 번호와 이메일은 가립니다.
+```bash
+aws freetier get-account-plan-state --region us-east-1 --query '{plan:accountPlanType,status:accountPlanStatus,credit:accountPlanRemainingCredits,until:accountPlanExpirationDate}'
+```
+
+`plan`이 `FREE`면 무료 플랜입니다. `credit`은 남은 크레딧, `until`은 무료 플랜이 끝나는 때입니다.
+
+📸 `plan.png`: 검은 창만 찍습니다. 계정 번호는 넣지 않습니다.
 
 ## 1. 권한 바꾸기 (루트로 로그인)
 
