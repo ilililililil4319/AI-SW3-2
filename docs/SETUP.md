@@ -17,7 +17,7 @@ aws freetier get-account-plan-state --region us-east-1 --query '{plan:accountPla
 ## 1. 권한 바꾸기 (루트로 로그인)
 
 1. IAM → 정책 → 정책 생성 → JSON에 [ai-sw3-2-policy.json](../iam/ai-sw3-2-policy.json) 내용을 붙여 넣고 이름을 `ai-sw3-2-policy`로 저장합니다.
-2. IAM → 사용자 → `sw3-user`에서 AI-SW3-1 때 붙인 정책 4개를 모두 떼고 `ai-sw3-2-policy`만 붙입니다.
+2. IAM → 사용자 → `sw3-user`에서 `ai-sw3-2-policy`를 붙인 뒤, AI-SW3-1 때 붙인 정책 4개를 체크하고 권한 정책 상자의 삭제를 누릅니다. 사용자 삭제가 아니라 정책을 떼는 버튼입니다. `ai-sw3-2-policy` 하나만 남아야 합니다.
 3. 루트에서 로그아웃하고 `sw3-user`로 로그인합니다. 리전은 서울입니다.
 
 ## 2. 권한 확인 (CloudShell)
