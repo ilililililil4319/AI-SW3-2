@@ -24,11 +24,11 @@ start_log() {
   say "# $2"; say ""; say "실행 시각: $(date -u '+%Y-%m-%d %H:%M:%S UTC') (한국 시간은 +9시간)"
 }
 section() { say ""; say "## $*"; say ""; }
-# run '명령': 화면에 보이는 명령과 실제로 실행하는 명령이 언제나 같다.
+# run '명령': 실행하는 명령을 그대로 보여 준다. 내 IP 같은 개인정보만 가린다.
 run() {
   local out code
   out="$(bash -o pipefail -c "$1" 2>&1)"; code=$?
-  say '```text'; say "\$ $1"
+  say '```text'; say "\$ $(mask <<<"$1")"
   [ -z "$out" ] || printf '%s\n' "$out" | mask | tee -a "$LOG_FILE"
   [ "$code" -eq 0 ] || say "[종료 코드 $code]"
   say '```'
