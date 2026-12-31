@@ -128,6 +128,18 @@ bash scripts/local/02_outside.sh <내이름>.duckdns.org
 
 ## 9. 정리 (CloudShell)
 
+먼저 지우기 전 자원 목록을 남깁니다.
+
+```bash
+bash scripts/cloudshell/04_inventory.sh
+```
+
+서버의 기록은 서버와 함께 사라지므로 노트북으로 옮깁니다. (노트북에서 실행)
+
+```bash
+scp -i ~/.ssh/ai-sw3-2 -r ubuntu@<공인IP>:sw3-2-logs ~/server-logs
+```
+
 캡처와 로그를 모두 옮긴 뒤 실행합니다. `delete`를 입력해야 지워집니다.
 
 ```bash
@@ -140,4 +152,4 @@ bash scripts/cloudshell/90_cleanup.sh
 rm -f ~/.ssh/ai-sw3-2 ~/.ssh/ai-sw3-2.pub
 ```
 
-다음 날 루트로 Billing 화면을 확인합니다. DuckDNS 이름도 지웁니다.
+다음 날 루트로 Billing 화면을 확인합니다. DuckDNS의 이름도 지우거나, 주소를 연습용 `192.0.2.1`로 바꿉니다. 반납한 공인 IP는 다른 사람이 쓸 수 있기 때문입니다.
