@@ -10,6 +10,7 @@ AWS 서울 리전에 네트워크를 직접 만들고, 필요한 문만 열어 �
 
 - 📦 GitHub 저장소: https://github.com/ilililililil4319/AI-SW3-2
 - ☑ 요구사항과 보너스 한눈에 보기: [17장](#17-기능요구사항과-보너스-수행-결과)
+- 🏅 네이토 사전평가: 100% (17/17), 보완 과정은 [17-1장](#17-1-네이토-사전평가-결과)
 - 🗺 아키텍처 다이어그램: [docs/architecture.png](docs/architecture.png)
 - 🔧 트러블슈팅 보고서: [docs/troubleshooting.md](docs/troubleshooting.md)
 - ✅ 정리 체크리스트: [docs/cleanup-checklist.md](docs/cleanup-checklist.md)
@@ -548,6 +549,7 @@ bash scripts/cloudshell/90_cleanup.sh
 | --- | --- | --- |
 | 1차<br>2026-12-31 23:49 | 76%<br>(13/17) | 서브넷에서 EC2로 가는 흐름,<br>이름표와 정리 체크리스트,<br>`0.0.0.0/0`의 위험과 대안,<br>병목과 ALB 확장 |
 | 2차<br>2026-12-31 23:54 | 59%<br>(10/17) | SSH 접속 기록 추가,<br>흩어진 설명을 로그와 묶어<br>한 문서로 정리 |
+| 3차<br>2027-01-01 00:00 | 100%<br>(17/17) | 없음 |
 
 ## 18. 결론 및 한계점
 
